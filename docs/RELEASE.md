@@ -2,10 +2,11 @@
 
 ProofLoom is maintained by **Melon Group · PKU CMLR**.
 
-This repository distributes 35 Lean formalization projects, the canonical SOptLib library, structured source
-specifications, dependency locks, and source verification tools. Structured JSON
-specifications stay with their Lean developments so the formal statements can be
-traced to their mathematical inputs.
+This repository distributes 40 [Lean formalization projects](../formalizations/CATALOG.md),
+the canonical SOptLib library, dependency locks, and source verification tools.
+The [manifest](../formalizations/manifest.json) lists structured JSON specifications
+for 35 projects under `source_inputs`. These specifications trace the formal
+statements to their mathematical inputs.
 
 Selected paper figures and reported results appear in the README and
 [paper notes](PAPER.md).

@@ -85,7 +85,7 @@ Lean checks formal derivations. Source correspondence is reviewed separately and
 remains a limitation of the method. The diagram describes the intended workflow;
 individual artifact boundaries are recorded in [Trust & scope](docs/TRUST.md).
 
-<sub>Read further: <a href="engine/docs/paper_mapping.md">Implementation</a> · <a href="docs/PAPER.md#worked-example-sams-gaussian-kl-bridge">SAM worked example</a> · <a href="soptlib/README.md">SOptLib</a></sub>
+<sub>Read further: <a href="docs/PAPER.md#source-map">Paper sections</a> · <a href="docs/PAPER.md#worked-example-sams-gaussian-kl-bridge">SAM worked example</a> · <a href="soptlib/README.md">SOptLib</a></sub>
 
 ## Results
 
@@ -155,9 +155,9 @@ interior is convex.
 
 <sub><a href="docs/assets/paper-artifact-atlas.pdf">PDF</a> · <a href="docs/assets/paper-artifact-atlas.pptx">Editable PowerPoint</a> · <a href="docs/assets/paper-artifact-atlas-data.json">Figure data</a></sub>
 
-The [proof catalog](formalizations/CATALOG.md) covers all 35 developments. Each
-project includes its Lean source, mathematical specification, and complete local
-import closure.
+The [proof catalog](formalizations/CATALOG.md) lists 40 developments. Each project
+includes its Lean source and complete local import closure. The catalog links to
+structured mathematical specifications where available.
 
 | Area | Selected developments |
 | :--- | :--- |
@@ -173,52 +173,36 @@ records the files in this release.
 
 ## Start here
 
-**Requirements:** Linux, Python 3.11+, and Git. Lean and Mathlib versions are pinned.
+This [release](docs/RELEASE.md) includes the Lean developments, SOptLib, and
+verification tools. This checkout does not include the proof generation engine.
 
-**1. Inspect the checkout** — offline, without model calls.
+Use Linux, Python 3.11+, and Git. Run these commands from the repository root.
+
+**1. Inspect the checkout offline.**
 
 ```bash
+./proofloom --help
 ./proofloom check
-./proofloom pipeline minimal --dry-run
 ```
 
-**2. Check a proof** — compile a development or run the small reference example.
+`check` verifies source hashes, local imports, and the links between sources and
+retained verification records. It does not install dependencies or run Lean.
+
+**2. Compile one development and inspect its theorem dependencies.**
+
+The first build downloads pinned Lean and Mathlib dependencies. Large builds
+can require substantial memory and time. See the [installation guide](docs/GETTING_STARTED.md)
+for resource controls.
 
 ```bash
 ./proofloom proofs --algorithm StochasticMirrorDescent
-./proofloom demo
 ```
-
-First use installs the required dependencies. Full developments can need substantial
-memory and build time. See the [installation guide](docs/GETTING_STARTED.md) for
-setup and resource controls.
-
-<details>
-<summary><b>Run proof generation with your model account</b></summary>
-
-Install and authenticate the configured model CLI, then set its profile in `.env`:
-
-```bash
-cp .env.example .env
-# Edit .env with your authenticated model CLI profile.
-./proofloom pipeline minimal --dry-run
-./proofloom pipeline minimal
-```
-
-The final command makes model calls and uses your account's quota. Each run creates
-an isolated workspace under `engine/.example_runs/` and prints its location.
-
-For custom inputs, PDF preparation, individual stages, and continuation, see the
-[usage guide](engine/docs/usage.md). The optional [SPIDER extension example](engine/examples/spider/README.md)
-requires a matching PDF supplied by the user.
-
-</details>
 
 ## Verification & scope
 
-The original 32 developments have **retained successful compilation records** tied to their
-source hashes. They describe the supplied source snapshot. Regenerate local build
-and dependency reports with:
+The [verification records](formalizations/VERIFICATION.json) tie successful
+compilation and dependency checks to each development's source hashes.
+The following commands generate local build and dependency reports.
 
 ```bash
 ./proofloom proofs     # Rebuild the formal developments and inspect dependencies
@@ -252,26 +236,23 @@ distinguish compilation, theorem dependencies, and source coverage.
 
 | Path | Contents |
 | :--- | :--- |
-| [engine/](engine/) | Pipeline, prompts, software tests, and examples |
+| [proofloom](proofloom) | Command-line launcher for setup and verification |
 | [formalizations/](formalizations/CATALOG.md) | Lean developments and source specifications |
 | [soptlib/](soptlib/README.md) | Canonical optimization library |
 | [scripts/](scripts/) | Setup, integrity checks, and proof verification |
 | [docs/](docs/GETTING_STARTED.md) | Installation, release scope, and trust boundaries |
 
 <details>
-<summary><b>Developing ProofLoom</b></summary>
+<summary><b>Testing the verification tools</b></summary>
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r engine/requirements-dev.txt
-bash engine/scripts/test_entrypoints.sh
-python -m unittest discover -s scripts -p 'test_*.py'
+bash -n proofloom
+python3 -m unittest discover -s scripts -p 'test_*.py'
 ./proofloom check
 ```
 
-The [contribution guide](CONTRIBUTING.md) covers source inventories, engine changes,
-and proof revisions. Distribution details are in [release scope](docs/RELEASE.md).
+The [contribution guide](CONTRIBUTING.md) covers source inventories and proof
+revisions. Distribution details are in [release scope](docs/RELEASE.md).
 
 </details>
 

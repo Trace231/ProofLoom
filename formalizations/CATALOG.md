@@ -1,6 +1,6 @@
 # Algorithm catalog
 
-Each of the 35 directories is an independent Lean project. Original file names,
+Each of the 40 directories is an independent Lean project. Original file names,
 import graphs, and project-specific library versions are preserved.
 
 Run `./proofloom proofs --algorithm ID` from the package root. The complete source inventory is in [manifest.json](manifest.json). Verification results are in [VERIFICATION.json](VERIFICATION.json); see [trust boundaries](../docs/TRUST.md).
@@ -42,8 +42,17 @@ Run `./proofloom proofs --algorithm ID` from the package root. The complete sour
 | `Muon` | 37,034 | On the Convergence Analysis of Muon, arXiv:2505.23737v3, TMLR 2026 | [Lean](Muon/Algorithms/Unverified/Muon.lean) · [source](Muon/source/Muon.json) · [scope](Muon/README.md) |
 | `SDCS` | 9,127 | Lan, First-order and Stochastic Optimization Methods for Machine Learning, Springer 2020, Algorithm 8.8 and Theorem 8.11 | [Lean](SDCS/Algorithms/Unverified/SDCS.lean) · [source](SDCS/source/SDCS.json) · [scope](SDCS/README.md) |
 | `Shampoo` | 12,744 | Gupta, Koren, and Singer, arXiv:1802.09568v2, full version of ICML 2018 (Algorithms 1, 2, 3; Theorems 7, 10, 13) | [Lean](Shampoo/Algorithms/Unverified/Shampoo.lean) · [source](Shampoo/source/Shampoo.json) · [scope](Shampoo/README.md) |
+| `MARINA` | 89,340 | Gorbunov, Burlachenko, Li & Richtárik, arXiv:2102.07845 | [Lean](MARINA/Algorithms/Unverified/MARINA.lean) |
+| `TimeVaryingPushPull` | 65,296 | Wang, He, Alghunaim & Yuan, arXiv:2610.32422 | [Lean](TimeVaryingPushPull/Algorithms/Unverified/TimeVaryingPushPull.lean) |
+| `ADMM` | 1,231 | Lan, FOML, Section 3.7 | [Lean](ADMM/Algorithms/Unverified/ADMM.lean) |
+| `GeneralPushPull` | 44,925 | — | [Lean](GeneralPushPull/Algorithms/Unverified/GeneralPushPull.lean) |
+| `RSGD` | 1,801 | Lan, FOML, Section 6.1 | [Lean](RSGD/Algorithms/Unverified/RSGD.lean) |
 
 ¹ Physical source lines, including comments and imports, summed over algorithm modules; imported analytical/library modules are not counted as algorithm lines. These counts describe this package, not the earlier paper census.
+
+The five entries after Shampoo use the [release announcements](../docs/news.json)
+for source references where available. Their manifest entries list no JSON
+source specifications.
 
 ## Source versions and mathematical scope
 
